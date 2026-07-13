@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>省妞APP - 网购领隐藏券 下单返现金</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #fff5f5;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* 顶部海报 - 打开直接显示，无隐藏 */
+        .top-poster {
+            width: 100%;
+        }
+        .top-poster img {
+            width: 100%;
+            display: block;
+        }
+        .poster-tip {
+            text-align: center;
+            background: #fff1f0;
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #ff2e2e;
+            font-weight: 500;
+        }
+
+        /* 邀请码卡片 */
+        .code-card {
+            margin: 15px;
+            background: white;
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(255, 77, 79, 0.15);
+        }
+        .code-card .tip {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .code-card .code {
+            font-size: 40px;
+            font-weight: 900;
+            color: #ff2e2e;
+            letter-spacing: 4px;
+            margin: 10px 0;
+            user-select: all;
+            padding: 10px;
+            background: #fff1f0;
+            border-radius: 8px;
+            display: inline-block;
+            min-width: 260px;
+        }
+        .code-card .sub-tip {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+        .download-btn {
+            display: block;
+            width: 85%;
+            max-width: 320px;
+            margin: 20px auto 0;
+            padding: 15px 0;
+            background: linear-gradient(135deg, #ff2e2e, #ff7a18);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 46, 46, 0.35);
+        }
+
+        /* 通用区块 */
+        .section {
+            padding: 28px 20px;
+            background: white;
+            margin: 12px 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.06);
+        }
+        .section h2 {
+            text-align: center;
+            font-size: 20px;
+            color: #ff2e2e;
+            margin-bottom: 22px;
+            font-weight: bold;
+        }
+
+        /* 核心优势 */
+        .advantages {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .advantage-item {
+            text-align: center;
+            padding: 18px 10px;
+            background: #fff1f0;
+            border-radius: 10px;
+        }
+        .advantage-item h3 {
+            font-size: 16px;
+            color: #ff2e2e;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        .advantage-item p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* 操作步骤 */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .step-item {
+            flex: 1;
+            text-align: center;
+        }
+        .step-num {
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background: linear-gradient(135deg, #ff2e2e, #ff7a18);
+            color: white;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .step-item p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .faq-item h4 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .faq-item p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部带二维码海报 - 打开直接显示 -->
+        <div class="top-poster" id="qrcode">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl38/3c1d9d088c494038a4d0c3f00f036337~tplv-a9rns2rl38-image.image" alt="省妞APP下载二维码 邀请码ZUNXIN668">
+            <div class="poster-tip">📱 手机长按二维码识别下载 | 💻 电脑直接扫码下载</div>
+        </div>
+
+        <!-- 专属邀请码卡片 -->
+        <div class="code-card">
+            <div class="tip">🎁 专属新人福利码</div>
+            <div class="code">ZUNXIN668</div>
+            <div class="sub-tip">注册时填写，立得5元新人红包 + 高返利权限</div>
+            <a href="#qrcode" class="download-btn">返回顶部 扫码下载</a>
+        </div>
+
+        <!-- 核心优势 -->
+        <div class="section">
+            <h2>为什么用省妞省钱？</h2>
+            <div class="advantages">
+                <div class="advantage-item">
+                    <h3>隐藏大额券</h3>
+                    <p>商家内部券<br>直接领直接用</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>下单返现金</h3>
+                    <p>每单都有返利<br>满1元即可提现</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>全平台覆盖</h3>
+                    <p>淘宝京东拼多多<br>购物都能省</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>分享能赚钱</h3>
+                    <p>邀请好友下单<br>永久拿分佣</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 操作步骤 -->
+        <div class="section">
+            <h2>3步轻松省钱</h2>
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <p>复制商品链接</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <p>打开省妞领券</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <p>下单拿返利</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 常见问题 -->
+        <div class="section">
+            <h2>常见问题</h2>
+            <div class="faq-item">
+                <h4>返利是真的吗？钱从哪里来？</h4>
+                <p>返利来自商家的推广佣金。商家为了提升销量，会设置隐藏优惠券和推广费，省妞把大部分佣金返还给用户，真实可信。</p>
+            </div>
+            <div class="faq-item">
+                <h4>返利怎么提现？有手续费吗？</h4>
+                <p>订单确认收货后返利到账，满1元即可提现到支付宝，无任何手续费，24小时内到账。</p>
+            </div>
+            <div class="faq-item">
+                <h4>会泄露个人信息吗？</h4>
+                <p>省妞仅跳转电商平台下单，不收集你的支付账号、密码等敏感信息，购物全程在淘宝、京东等官方平台完成，安全有保障。</p>
+            </div>
+            <div class="faq-item">
+                <h4>邀请码有什么用？</h4>
+                <p>填写专属邀请码 ZUNXIN668，可直接激活新人福利，享受更高返利比例，还能获得专属使用指导。</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            本页面仅作推广展示，购物交易均在官方电商平台完成
+        </div>
+    </div>
+</body>
+</html>
